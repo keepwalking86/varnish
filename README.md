@@ -1,0 +1,1 @@
+# Vanish for tileserver-gl
