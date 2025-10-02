@@ -62,8 +62,8 @@ sub vcl_recv {
 # Handle backend responses
 # ----------------------
 sub vcl_backend_response {
-    # Do not cache 404
-    if (beresp.status == 404) {
+    # Do not cache 404 or 5xx responses
+    if (beresp.status == 404 || beresp.status >= 500) {
         set beresp.ttl = 0s;
         return (deliver);
     }
